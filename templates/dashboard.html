@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Team Dashboard</h1>
+        <div class="filter-bar">
+            <div class="filter-group">
+                <label for="filter-department">Department</label>
+                <select id="filter-department">
+                    <option value="all">All Departments</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="filter-location">Location</label>
+                <select id="filter-location">
+                    <option value="all">All Locations</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <section class="stat-cards">
+        <div class="stat-card">
+            <span class="stat-value" id="stat-headcount">0</span>
+            <span class="stat-label">Total Headcount</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value" id="stat-departments">0</span>
+            <span class="stat-label">Departments</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value" id="stat-locations">0</span>
+            <span class="stat-label">Locations</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value" id="stat-tenure">0</span>
+            <span class="stat-label">Avg Tenure</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value" id="stat-status">0 / 0</span>
+            <span class="stat-label">Active / On Leave</span>
+        </div>
+    </section>
+
+    <section class="chart-grid">
+        <div class="chart-card">
+            <h3>Department Distribution</h3>
+            <canvas id="dept-chart"></canvas>
+            <p class="chart-placeholder">Chart renders in Phase 2</p>
+        </div>
+        <div class="chart-card">
+            <h3>Location Distribution</h3>
+            <canvas id="location-chart"></canvas>
+            <p class="chart-placeholder">Chart renders in Phase 2</p>
+        </div>
+        <div class="chart-card">
+            <h3>Tenure Distribution</h3>
+            <canvas id="tenure-chart"></canvas>
+            <p class="chart-placeholder">Chart renders in Phase 2</p>
+        </div>
+        <div class="chart-card">
+            <h3>Top Skills</h3>
+            <canvas id="skills-chart"></canvas>
+            <p class="chart-placeholder">Chart renders in Phase 2</p>
+        </div>
+        <div class="chart-card">
+            <h3>Salary Bands</h3>
+            <canvas id="salary-chart"></canvas>
+            <p class="chart-placeholder">Chart renders in Phase 2</p>
+        </div>
+        <div class="chart-card">
+            <h3>Overview</h3>
+            <canvas id="placeholder-chart"></canvas>
+            <p class="chart-placeholder">Chart renders in Phase 2</p>
+        </div>
+    </section>
+
+    <script>
+        const teamData = {{ team_data | tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/filters.js') }}"></script>
+</body>
+</html>
